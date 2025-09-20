@@ -1,0 +1,40 @@
+[gd_resource type="Theme" load_steps=8 format=3 uid="uid://dijgq7t1iki77"]
+
+[ext_resource type="FontFile" uid="uid://m3jr4nftdik8" path="res://assets/fonts/BD_Cartoon_Shout.ttf" id="1_2htwi"]
+[ext_resource type="Texture2D" uid="uid://b3raxufa0w07w" path="res://assets/sprites/button-hover.png" id="2_uc6r1"]
+[ext_resource type="Texture2D" uid="uid://chusw4svgk662" path="res://assets/sprites/button-normal-2.png" id="3_4wha3"]
+[ext_resource type="Texture2D" uid="uid://o1ub7csvnnht" path="res://assets/sprites/button-pressed.png" id="4_b3mtj"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_djwg2"]
+texture = ExtResource("2_uc6r1")
+texture_margin_left = 30.0
+texture_margin_top = 30.0
+texture_margin_right = 30.0
+texture_margin_bottom = 30.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qkkap"]
+texture = ExtResource("3_4wha3")
+texture_margin_left = 30.0
+texture_margin_top = 30.0
+texture_margin_right = 30.0
+texture_margin_bottom = 30.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_y181h"]
+texture = ExtResource("4_b3mtj")
+texture_margin_left = 30.0
+texture_margin_top = 30.0
+texture_margin_right = 30.0
+texture_margin_bottom = 30.0
+
+[resource]
+/fonts/font = ExtResource("1_2htwi")
+Button/font_sizes/font_size = 40
+Button/fonts/font = ExtResource("1_2htwi")
+Button/styles/hover = SubResource("StyleBoxTexture_djwg2")
+Button/styles/normal = SubResource("StyleBoxTexture_qkkap")
+Button/styles/pressed = SubResource("StyleBoxTexture_y181h")
+HeaderLarge/constants/outline_size = 30
+HeaderLarge/font_sizes/font_size = 90
+Label/constants/outline_size = 10
+Label/font_sizes/font_size = 36
+Label/fonts/font = ExtResource("1_2htwi")

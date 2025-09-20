@@ -1,0 +1,40 @@
+[gd_scene load_steps=4 format=3 uid="uid://dhb1btr8nwuv"]
+
+[ext_resource type="PackedScene" uid="uid://cv6t8ep3dluw6" path="res://scenes/levels/level.tscn" id="1_j2425"]
+[ext_resource type="PackedScene" uid="uid://cmn275jmw3xoe" path="res://scenes/enemy/enemy.tscn" id="2_ra442"]
+[ext_resource type="PackedScene" uid="uid://cs55xcdgxwgup" path="res://scenes/crate/crate.tscn" id="3_fiq81"]
+
+[node name="Level" instance=ExtResource("1_j2425")]
+
+[node name="Enemy" parent="Enemies" index="0" instance=ExtResource("2_ra442")]
+position = Vector2(860, 940)
+
+[node name="Enemy2" parent="Enemies" index="1" instance=ExtResource("2_ra442")]
+position = Vector2(1180, 940)
+
+[node name="Enemy3" parent="Enemies" index="2" instance=ExtResource("2_ra442")]
+position = Vector2(1000, 440)
+
+[node name="Enemy4" parent="Enemies" index="3" instance=ExtResource("2_ra442")]
+position = Vector2(1100, 740)
+
+[node name="Crate" parent="Crates" index="0" instance=ExtResource("3_fiq81")]
+position = Vector2(1014, 936)
+
+[node name="Crate2" parent="Crates" index="1" instance=ExtResource("3_fiq81")]
+position = Vector2(960, 840)
+
+[node name="Crate3" parent="Crates" index="2" instance=ExtResource("3_fiq81")]
+position = Vector2(1060, 840)
+
+[node name="Crate4" parent="Crates" index="3" instance=ExtResource("3_fiq81")]
+position = Vector2(1000, 740)
+
+[node name="Crate5" parent="Crates" index="4" instance=ExtResource("3_fiq81")]
+position = Vector2(960, 640)
+
+[node name="Crate6" parent="Crates" index="5" instance=ExtResource("3_fiq81")]
+position = Vector2(1060, 640)
+
+[node name="Crate7" parent="Crates" index="6" instance=ExtResource("3_fiq81")]
+position = Vector2(1000, 540)

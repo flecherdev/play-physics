@@ -1,0 +1,70 @@
+[gd_scene load_steps=10 format=3 uid="uid://584fkfnh1lb"]
+
+[ext_resource type="Texture2D" uid="uid://eglra5l0wwvp" path="res://assets/sprites/bird.png" id="1_8afob"]
+[ext_resource type="Script" uid="uid://kej4vv2qfc7e" path="res://scenes/player/player.gd" id="1_dovo2"]
+[ext_resource type="Texture2D" uid="uid://dyq51b7avdtvk" path="res://assets/sprites/circles.png" id="3_gmlin"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dovo2"]
+atlas = ExtResource("1_8afob")
+region = Rect2(0, 0, 115, 90)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gmlin"]
+atlas = ExtResource("1_8afob")
+region = Rect2(115, 0, 115, 90)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lvxji"]
+atlas = ExtResource("1_8afob")
+region = Rect2(230, 0, 115, 90)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p47bc"]
+atlas = ExtResource("1_8afob")
+region = Rect2(345, 0, 115, 90)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_75vfm"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dovo2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gmlin")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lvxji")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p47bc")
+}],
+"loop": true,
+"name": &"flap",
+"speed": 10.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_8afob"]
+radius = 37.0
+height = 96.0
+
+[node name="Player" type="RigidBody2D" groups=["player"]]
+input_pickable = true
+freeze = true
+script = ExtResource("1_dovo2")
+force_multiplier = 10.0
+metadata/_edit_group_ = true
+
+[node name="Line2D" type="Line2D" parent="."]
+texture_repeat = 2
+points = PackedVector2Array(331, -37, 516, 93)
+default_color = Color(0.933333, 0.25098, 0.211765, 1)
+texture = ExtResource("3_gmlin")
+texture_mode = 1
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_75vfm")
+animation = &"flap"
+autoplay = "flap"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_8afob")
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]
